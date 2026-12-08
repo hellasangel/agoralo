@@ -73,6 +73,24 @@ push to main ──► GitHub Actions "Agoralo deploy"
 - Server logs: `~<deploy-user>/agoralo-ci/logs/`; Actions logs on GitHub.
 - Manual deploy: `sudo -u <deploy-user> -H ~<deploy-user>/agoralo-ci/remote-deploy.sh`.
 
+### Additional instances (one per organisation)
+
+Organisations get their own HumHub instance on the same server and the same code version
+(own directory under `/var/www`, own database, own PHP-FPM pool user, own nginx site and cron).
+After the primary install, the deploy script updates every instance listed in the
+server-local, root-owned file `/etc/agoralo/instances` (one line per instance:
+`<app dir> <php user> <host>`). Instance names are kept out of this public repo.
+
+Each instance needs, once:
+- a narrow sudoers rule for the deploy user, like the one for www-data:
+  `<deploy-user> ALL=(<php user>) NOPASSWD: <php> <app dir>/protected/yii *`
+- its writable dirs (`assets`, `uploads`, `protected/runtime`, `protected/config`,
+  `protected/modules`) owned by the PHP user, group = deploy user, mode 2775;
+- `protected/config/dynamic.php` with mode 640.
+
+Organisation-specific configuration (spaces, groups, modules, settings) is described in a
+setup profile per organisation, kept outside this repo.
+
 ### Rollback
 
 `git revert <sha>` on `main` and push — the revert deploys like any change.
