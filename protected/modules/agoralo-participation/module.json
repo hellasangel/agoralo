@@ -1,0 +1,12 @@
+{
+    "id": "agoralo-participation",
+    "name": "Agoralo Participation",
+    "description": "Problem reports on a map, action proposals with review, consultation and the action lifecycle.",
+    "keywords": [
+        "agoralo"
+    ],
+    "version": "0.1.0",
+    "humhub": {
+        "minVersion": "1.18"
+    }
+}

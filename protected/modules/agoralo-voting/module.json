@@ -1,0 +1,12 @@
+{
+    "id": "agoralo-voting",
+    "name": "Agoralo Voting",
+    "description": "Votes on actions and other questions, with eligibility, critical mass and results.",
+    "keywords": [
+        "agoralo"
+    ],
+    "version": "0.1.0",
+    "humhub": {
+        "minVersion": "1.18"
+    }
+}
